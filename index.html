@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+
+    <header class="main-header">
+      <div class="header-icon">💰</div>
+      <div>
+        <h1>Student Expense Tracker</h1>
+        <p>Track your expenses and manage your money smarter.</p>
+      </div>
+    </header>
+
+    <section class="summary">
+      <div class="summary-card today-card">
+        <div class="card-icon">📅</div>
+        <div><h3>Today's Expense</h3><p id="totalExpense">₹0</p></div>
+      </div>
+      <div class="summary-card month-card">
+        <div class="card-icon">📊</div>
+        <div><h3>This Month</h3><p id="monthlyExpense">₹0</p></div>
+      </div>
+      <div class="summary-card transaction-card">
+        <div class="card-icon">🧾</div>
+        <div><h3>Transactions</h3><p id="transactionCount">0</p></div>
+      </div>
+    </section>
+
+    <section class="budget-section">
+      <div class="budget-header">
+        <div>
+          <h2>💰 Monthly Budget</h2>
+          <p>Set your spending limit for this month</p>
+        </div>
+      </div>
+
+      <div class="budget-form">
+        <input type="number" id="budgetInput" placeholder="Enter monthly budget" min="1">
+        <button type="button" id="saveBudgetBtn">Set Budget</button>
+      </div>
+
+      <div class="budget-info">
+        <div><span>Budget</span><strong id="budgetAmount">₹0</strong></div>
+        <div><span>Spent</span><strong id="budgetSpent">₹0</strong></div>
+        <div><span>Remaining</span><strong id="budgetRemaining">₹0</strong></div>
+      </div>
+
+      <div id="budgetAlert" class="budget-alert"></div>
+    </section>
+
+    <section class="expense-form">
+      <h2>➕ Add New Expense</h2>
+      <form id="expenseForm">
+        <label for="amount">Amount</label>
+        <input type="number" id="amount" placeholder="Enter amount" min="1" required>
+
+        <label for="category">Category</label>
+        <select id="category" required>
+          <option value="">Select category</option>
+          <option value="Food">🍔 Food</option>
+          <option value="Travel">🚌 Travel</option>
+          <option value="Education">📚 Education</option>
+          <option value="Shopping">🛍️ Shopping</option>
+          <option value="Other">📦 Other</option>
+        </select>
+
+        <label for="date">Date</label>
+        <input type="date" id="date" required>
+
+        <label for="description">Description</label>
+        <input type="text" id="description" placeholder="What did you spend on?" required>
+
+        <button type="submit" class="add-expense-btn">+ Add Expense</button>
+      </form>
+    </section>
+
+    <section class="expense-list">
+      <div class="history-header">
+        <div>
+          <h2>📋 Expense History</h2>
+          <p>View and manage your previous expenses.</p>
+        </div>
+        <button class="clear-all-btn" onclick="clearAllExpenses()">🗑️ Clear All</button>
+      </div>
+
+      <div class="filters">
+        <input type="text" id="searchInput" placeholder="🔍 Search expenses...">
+        <select id="filterCategory">
+          <option value="All">All Categories</option>
+          <option value="Food">🍔 Food</option>
+          <option value="Travel">🚌 Travel</option>
+          <option value="Education">📚 Education</option>
+          <option value="Shopping">🛍️ Shopping</option>
+          <option value="Other">📦 Other</option>
+        </select>
+      </div>
+
+      <div id="expenseContainer">
+        <p id="noExpense">No expenses added yet.</p>
+      </div>
+    </section>
+
+    <footer>
+      <p>Student Expense Tracker © 2026</p>
+      <span>Built with HTML • CSS • JavaScript</span>
+    </footer>
+
+  </div>
+
+  <div id="clearModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-icon">⚠️</div>
+      <h2>Clear All Expenses?</h2>
+      <p>This will permanently delete all your saved expenses. This action cannot be undone.</p>
+      <div class="modal-buttons">
+        <button type="button" id="cancelClearBtn" class="cancel-btn">Cancel</button>
+        <button type="button" id="confirmClearBtn" class="confirm-btn">Yes, Clear All</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
