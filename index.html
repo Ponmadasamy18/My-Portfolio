@@ -1,130 +1,90 @@
 <!DOCTYPE html>
-<html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Student Expense Tracker</title>
-  <link rel="stylesheet" href="style.css">
+
+<title>My Portfolio</title>
+
+<link rel="stylesheet" href="style.css">
+
 </head>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>
 <body>
-  <div class="app-container">
 
-    <header class="main-header">
-      <div class="header-icon">💰</div>
-      <div>
-        <h1>Student Expense Tracker</h1>
-        <p>Track your expenses and manage your money smarter.</p>
-      </div>
-    </header>
+<header>
+  <div class="logo">Ponmadasamy T</div>
+  <nav>
+    <ul>
+      <li><a onclick="showSection('home', this)" class="active">Home</a></li>
+      <li><a onclick="showSection('about', this)">About</a></li>
+      <li><a onclick="showSection('skills', this)">Skills</a></li>
+      <li><a onclick="showSection('projects', this)">Projects</a></li>
+      <li><a onclick="showSection('contact', this)">Contact</a></li>
+    </ul>
+  </nav>
+</header>
 
-    <section class="summary">
-      <div class="summary-card today-card">
-        <div class="card-icon">📅</div>
-        <div><h3>Today's Expense</h3><p id="totalExpense">₹0</p></div>
-      </div>
-      <div class="summary-card month-card">
-        <div class="card-icon">📊</div>
-        <div><h3>This Month</h3><p id="monthlyExpense">₹0</p></div>
-      </div>
-      <div class="summary-card transaction-card">
-        <div class="card-icon">🧾</div>
-        <div><h3>Transactions</h3><p id="transactionCount">0</p></div>
-      </div>
-    </section>
+<main>
 
-    <section class="budget-section">
-      <div class="budget-header">
-        <div>
-          <h2>💰 Monthly Budget</h2>
-          <p>Set your spending limit for this month</p>
-        </div>
-      </div>
+  <section id="home" class="active">
+    <h1>Hi, I'm Ponmadasamy</h1>
+    <p class="tagline">Frontend Developer &mdash; building clean, simple websites.</p>
+    <p>Welcome to my portfolio. Click on "About" above to know more about me, or check out my Skills and Projects.</p>
+  </section>
 
-      <div class="budget-form">
-        <input type="number" id="budgetInput" placeholder="Enter monthly budget" min="1">
-        <button type="button" id="saveBudgetBtn">Set Budget</button>
-      </div>
+  <section id="about">
+    <h2>About Me</h2>
+    <div class="About-photo"><img src="profile.png"></div>
+    <p>
+      Hi, I’m Ponmadasamy, a Frontend Developer who is passionate about web development. I enjoy learning new technologies and building websites using HTML, CSS, and JavaScript.
+    </p>
+    <p>
+        Currently, I’m improving my programming skills by learning Java and working on different projects. My goal is to become a Frontend Developer and create modern, responsive, and user-friendly websites.
+    </p>
 
-      <div class="budget-info">
-        <div><span>Budget</span><strong id="budgetAmount">₹0</strong></div>
-        <div><span>Spent</span><strong id="budgetSpent">₹0</strong></div>
-        <div><span>Remaining</span><strong id="budgetRemaining">₹0</strong></div>
-      </div>
+  </section>
 
-      <div id="budgetAlert" class="budget-alert"></div>
-    </section>
+  <section id="skills">
+    <h2>Skills</h2>
+    <ul class="skills-list">
+      <li>HTML</li>
+      <li>CSS</li>
+      <li>JavaScript</li>
+      <li>Java(Basic)</li>
+    
+    </ul>
+  </section>
 
-    <section class="expense-form">
-      <h2>➕ Add New Expense</h2>
-      <form id="expenseForm">
-        <label for="amount">Amount</label>
-        <input type="number" id="amount" placeholder="Enter amount" min="1" required>
-
-        <label for="category">Category</label>
-        <select id="category" required>
-          <option value="">Select category</option>
-          <option value="Food">🍔 Food</option>
-          <option value="Travel">🚌 Travel</option>
-          <option value="Education">📚 Education</option>
-          <option value="Shopping">🛍️ Shopping</option>
-          <option value="Other">📦 Other</option>
-        </select>
-
-        <label for="date">Date</label>
-        <input type="date" id="date" required>
-
-        <label for="description">Description</label>
-        <input type="text" id="description" placeholder="What did you spend on?" required>
-
-        <button type="submit" class="add-expense-btn">+ Add Expense</button>
-      </form>
-    </section>
-
-    <section class="expense-list">
-      <div class="history-header">
-        <div>
-          <h2>📋 Expense History</h2>
-          <p>View and manage your previous expenses.</p>
-        </div>
-        <button class="clear-all-btn" onclick="clearAllExpenses()">🗑️ Clear All</button>
-      </div>
-
-      <div class="filters">
-        <input type="text" id="searchInput" placeholder="🔍 Search expenses...">
-        <select id="filterCategory">
-          <option value="All">All Categories</option>
-          <option value="Food">🍔 Food</option>
-          <option value="Travel">🚌 Travel</option>
-          <option value="Education">📚 Education</option>
-          <option value="Shopping">🛍️ Shopping</option>
-          <option value="Other">📦 Other</option>
-        </select>
-      </div>
-
-      <div id="expenseContainer">
-        <p id="noExpense">No expenses added yet.</p>
-      </div>
-    </section>
-
-    <footer>
-      <p>Student Expense Tracker © 2026</p>
-      <span>Built with HTML • CSS • JavaScript</span>
-    </footer>
-
-  </div>
-
-  <div id="clearModal" class="modal">
-    <div class="modal-content">
-      <div class="modal-icon">⚠️</div>
-      <h2>Clear All Expenses?</h2>
-      <p>This will permanently delete all your saved expenses. This action cannot be undone.</p>
-      <div class="modal-buttons">
-        <button type="button" id="cancelClearBtn" class="cancel-btn">Cancel</button>
-        <button type="button" id="confirmClearBtn" class="confirm-btn">Yes, Clear All</button>
-      </div>
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="project-card">
+      <h3>Project one - Portfolio</h3>
+      <p>A responsive personal portfolio website designed to showcase my skills, projects, and learning journey as a Frontend Developer. The website is built using HTML, CSS, and JavaScript with a clean, modern, and user-friendly interface. It includes sections for my introduction, skills, projects, and contact information.
+    </p>
     </div>
-  </div>
+    <div class="project-card">
+      <h3>Project two - Expense Tracker</h3>
+      <p>An interactive Expense Tracker web application designed to help users manage and monitor their daily expenses. Built using HTML, CSS, and JavaScript, it allows users to add and track expenses, view transaction history, calculate total and monthly expenses, and set a monthly budget with spending alerts. The project features a clean, responsive, and user-friendly interface.
+</p>
+    </div>
+  </section>
 
-  <script src="script.js"></script>
+  <section id="contact">
+    <h2>Contact</h2>
+    <form onsubmit="alert('Message sent! (connect this to real email service)'); return false;">
+      <input type="text" placeholder="Ponmadasamy T" required>
+      <input type="email" placeholder="ponmadasamy2006@gmail.com" required>
+      <textarea rows="5" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+</main>
+
 </body>
 </html>
